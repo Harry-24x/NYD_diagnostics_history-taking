@@ -1,6 +1,6 @@
 # NYD_diagnostics_history-taking
 
-南京医科大学本科诊断学 SP 模拟问诊训练 Skill（v1.2.0）。项目名保留指定拼写；内部标识 `nyd-diagnostics-history-taking` 符合 [Agent Skills 格式规范](https://agentskills.io/specification)。独立项目，非学校官方发布。
+南京医科大学本科诊断学 SP 模拟问诊训练 Skill（v1.2.1）。项目名保留指定拼写；内部标识 `nyd-diagnostics-history-taking` 符合 [Agent Skills 格式规范](https://agentskills.io/specification)。独立项目，非学校官方发布。
 
 ## 使用
 将 `nyd-diagnostics-history-taking/` 整个目录放入支持 Agent Skills 的工具所识别的技能目录（位置依工具而定），或在普通聊天中提供 `SKILL.md` 及 references 文件并要求遵循。无需 API 密钥、联网或第三方依赖；可选 Python 3 计分校验。
@@ -22,12 +22,15 @@ nyd-diagnostics-history-taking/
 │   ├── symptom-checklist.md      # 主诉专项追问
 │   ├── interview-script.md       # 通用话术与系统回顾
 │   ├── sp-disclosure-protocol.md # 逐轮信息释放与泄露纠错
-│   └── minimal-replies.md        # 最短答复模板与双门校验
+│   └── minimal-replies.md        # 最短完整答复模板与三门校验
 ├── scripts/check_scores.py       # 可选数值校验
 └── tests/
-    ├── scenarios.md              # 50项行为验收场景
+    ├── scenarios.md              # 54项行为验收场景
     └── test_scores.py            # 自动计分测试
 ```
+
+## v1.2.1 更新
+明确SP三项并列硬要求：不多答、不漏答、简洁答。将原双门细化为范围、覆盖、表达三门，增加4项复合问句与双向核对验收用例；简答不能省略已问内容。
 
 ## v1.2.0 更新
 针对第6、7站重复泄露、过长回答、核实复述、系统回顾矛盾与绝经时间错误，新增位于核心Skill首部的盲考硬规则、最小答复模板、先选字段再生成及范围/表达双门校验。补充预设诊断锁定、18项新增行为用例（累计50项），保留原评分表及泄露免扣。当前是模型提示约束，不是语音运行时的程序拦截器。
